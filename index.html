@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: rgb(253, 213, 233);
+      color: #4a2c2a;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #cc3366;
+    }
+  
+
+button {
+  background-color: #ff6699;
+  color: rgb(0, 0, 0);
+  border: none;
+  padding: 18px 40px;  
+  margin: 15px;
+  font-size: 20px;   
+  font-weight: bold;   
+  border-radius: 40px;  
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(204, 51, 102, 0.3);
+  transition: all 0.3s ease;
+}
+
+
+button:hover {
+  background-color: #ff3366;
+  transform: scale(1.08) translateY(-4px); /* slightly bigger hover scale */
+  box-shadow: 0 10px 20px rgba(204, 51, 102, 0.4);
+}
+
+
+button:active {
+  transform: scale(0.97) translateY(2px);
+  box-shadow: 0 4px 8px rgba(204, 51, 102, 0.4);
+}
+
+
+pre {
+      background: #fff0f5;
+      border: 2px solid #ff99bb;
+      padding: 15px;
+      width: 80%;
+      max-width: 600px;
+      border-radius: 12px;
+      margin-top: 20px;
+      overflow-x: auto;
+      box-shadow: 0 4px 10px rgba(255, 105, 180, 0.2);
+    }
+    </style>
+</head>
+<body>
+    <button id="saveBtn">Save Data</button>
+    <button id="fetchBtn">Fetch Data</button> 
+<script>
+  const scriptURL = "https://script.google.com/macros/s/AKfycbyc1BHzGqrS0vRvD0V7LQ3an6PE51TY2V14d14ACvAwC2tE2quEmA8XQvh_Trxr178j-A/exec"; // paste your Web App URL here"; // paste your Web App URL here
+
+  document.getElementById("saveBtn").addEventListener("click", () => {
+    const payload = { name: "John Doe", score: 95 };
+
+    fetch(scriptURL, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.text())
+    .then(msg => alert(msg))
+    .catch(err => console.error("Error:", err));
+  });
+
+  document.getElementById("fetchBtn").addEventListener("click", () => {
+    fetch(scriptURL)
+    .then(res => res.json())
+    .then(data => console.log(data));
+    });
+</script>
+</body>
+</html>
+
+  
